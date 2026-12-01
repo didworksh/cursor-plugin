@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "DidWork plugins for Cursor — independently verify that the outcomes your software claims are actually true.",
-    "version": "0.7.0"
+    "version": "0.7.1"
   },
   "plugins": [
     {

@@ -1,7 +1,7 @@
 {
   "name": "didwork",
   "displayName": "DidWork",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Independent outcome verification that helps agents finish: diagnose failed checks, repair within authorization, and verify completion.",
   "author": {
     "name": "DidWork",

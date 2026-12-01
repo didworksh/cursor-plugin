@@ -2,19 +2,19 @@
 
 Independently verify that the outcomes your software claims are actually true.
 
-DidWork receives a claim (`type` + `expected`), gathers evidence from the authoritative system, and returns a verdict: `verified`, `failed`, or `unknown`. This plugin wires the DidWork MCP server into Cursor and teaches the agent to gate on verdicts instead of self-grading.
+DidWork receives a claim (`type` + `expected`), gathers evidence from the authoritative system, and returns a verdict: `verified`, `failed`, or `unknown`. This plugin wires the DidWork MCP server into Cursor and teaches the agent to verify completion and keep working through failed or unknown outcomes.
 
 ## Contents
 
 ![A DidWork receipt: the claim, the evidence, and a FAILED verdict](assets/receipt-failed.png)
 
-Every verdict is a receipt like this one — the claim, the evidence gathered from the system that can prove it, the verdict, and what has to be repaired.
+Stored verifications preserve the claim, evidence, and verdict. Agents use that evidence to diagnose unmet conditions or missing evidence, repair within existing authorization, and verify again. A keyless check is not stored.
 
 | Piece | Path | Purpose |
 | --- | --- | --- |
 | MCP config | `mcp.json` | Runs `npx -y -p @didwork/mcp -p @didwork/inspect didwork-mcp` with your `DIDWORK_API_KEY` |
 | Rule | `rules/verify-outcomes.mdc` | Verify external side effects before reporting success |
-| Skill | `skills/verify-outcomes/SKILL.md` | Claim types and the verify → gate workflow |
+| Skill | `skills/verify-outcomes/SKILL.md` | Claim types and the verify → recover workflow |
 | Command | `commands/demo.md` | `/demo` — see a false claim get caught, in under a minute, with no key |
 | Command | `commands/verify.md` | `/verify` a claimed outcome on demand |
 | Command | `commands/setup.md` | `/setup` — guided first run: prove the connection, detect the stack, backfill verdicts |
@@ -50,3 +50,5 @@ The MCP server also exposes `did_inspect_tool`: before an agent calls a tool wit
 ## Supported claim types
 
 Stripe (refunds, payments, subscriptions, invoices), GitHub (PRs, workflows, issues, releases, deploys, files), GitLab (MRs, pipelines, issues), Linear, Jira, Sentry, email delivery, and `http.ok` for any public URL. Full reference: [didwork.sh/docs](https://didwork.sh/docs).
+
+DidWork supplies evidence; the agent or workflow carries out repairs. Failed and unknown checks do not revoke existing authorization. Reconcile provider state before repeating consequential actions, and ask for help only when a concrete dependency requires user input or new permission.

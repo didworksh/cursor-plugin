@@ -2,7 +2,7 @@
 
 **Your agent said it's done. Did it work?**
 
-This repository packages [DidWork](https://didwork.sh) as a Cursor plugin. DidWork independently verifies that the outcomes software claims to have produced are actually true: it receives a **claim**, gathers **evidence** from the authoritative system (Stripe, GitHub, GitLab, Linear, Jira, Sentry, email, any HTTP endpoint), and returns a **verdict** — `verified`, `failed`, or `unknown` — that your agent can gate on instead of grading its own work.
+This repository packages [DidWork](https://didwork.sh) as a Cursor plugin. DidWork independently verifies that the outcomes software claims to have produced are actually true: it receives a **claim**, gathers **evidence** from the authoritative system (Stripe, GitHub, GitLab, Linear, Jira, Sentry, email, any HTTP endpoint), and returns a **verdict** — `verified`, `failed`, or `unknown` — that helps the agent confirm completion or continue authorized recovery.
 
 ## First run
 
@@ -45,3 +45,5 @@ Docs: https://didwork.sh/docs · Contact: https://didwork.sh
 ## License
 
 The contents of this repository (plugin configuration and documentation) are licensed under the Apache License, Version 2.0 — see [LICENSE](LICENSE). The DidWork hosted service is a separate commercial offering and is not licensed by this repository.
+
+DidWork supplies evidence; the agent or workflow carries out repairs. Failed and unknown checks do not revoke existing authorization. Reconcile provider state before repeating consequential actions, and ask for help only when a concrete dependency requires user input or new permission.

@@ -1,3 +1,7 @@
+# 0.7.1 — 2026-12-01
+
+Align public descriptions and README guidance around verified completion and authorized recovery. Describe the Stop hook as a bounded reminder, not a guarantee. Pin MCP 0.1.4 and CLI 0.3.2.
+
 # 0.7.0 — 2026-11-30
 
 Failed and unknown verdicts now guide authorized recovery instead of stopping work. Completion claims still require evidence. Reconcile provider state before retrying consequential actions, preserve unfinished work, and respect existing permissions. Pin MCP 0.1.3 and CLI 0.3.1.
