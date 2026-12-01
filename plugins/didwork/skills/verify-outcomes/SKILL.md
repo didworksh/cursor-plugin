@@ -36,13 +36,10 @@ transport. Never claim the outcome was DidWork-verified without a real verdict.
    - `linear.issue_completed`, `jira.issue_done`, `sentry.issue_resolved`
    - `email.delivered`, `http.ok` (any public URL — works without an API key)
 2. Call `did_verify` with `type` and `expected` fields, e.g. `{ "type": "stripe.refund", "expected": { "payment": "pi_123", "amount": 4999 } }`.
-3. Gate on the verdict:
-   - `verified` — proceed and cite the evidence.
-   - `failed` — stop, report the failure reason from the evidence, and fix before retrying.
-   - `unknown` — treat as "not yet"; poll with `did_get` or re-verify. Never treat unknown as success.
+3. Gate completion claims on evidence, not permission to keep working. `verified` confirms only the checked outcome. On `failed`, diagnose the evidence, repair within existing authorization, then verify again. On `unknown`, investigate missing evidence; poll pending checks with `did_get`, or start a fresh verification after correcting the cause. Polling a completed unknown record cannot resolve it. Continue useful authorized work without claiming unverified success or abandoning the task. Before repeating consequential actions, reconcile provider state to avoid duplicates. Never weaken requirements to obtain a pass. Escalate only a concrete dependency requiring user input or new permission, preserving unfinished work and the next step.
 4. For outcomes that must remain true over time, obtain separate authorization before creating a watch with `did_watch` (interval like `10m` or `1h`, optional `webhook_url`). List with `did_watches`, stop with `did_unwatch`.
 5. Review recent verifications and evidence with `did_list`; check quota with `did_usage`.
-6. Before calling a project's own agent tool with real-world consequences, call `did_inspect_tool` (optionally with `tool` for the full profile). It returns the tool's evidenced capabilities with `file:line` evidence, a risk level, a separate confidence level, and `DECLARATION_MISMATCH` when the implementation exceeds what the tool declares. Treat `unknown` as "not shown to be safe". Only when the user has authorized transferring the profile (which may contain source evidence), pass its profile in `did_verify`'s `tools` so the receipt records what the tool could affect — it is context on the receipt, not evidence for the verdict.
+6. Before calling a project's own agent tool with real-world consequences, call `did_inspect_tool` (optionally with `tool` for the full profile). It returns the tool's evidenced capabilities with `file:line` evidence, a risk level, a separate confidence level, and `DECLARATION_MISMATCH` when the implementation exceeds what the tool declares. Treat `unknown` as missing evidence, not a permission decision. Inspect the implementation or use an understood authorized tool; existing host and user permissions still apply. Only when the user has authorized transferring the profile (which may contain source evidence), pass its profile in `did_verify`'s `tools` so the receipt records what the tool could affect — it is context on the receipt, not evidence for the verdict.
 
 ## Setup
 

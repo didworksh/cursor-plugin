@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "DidWork plugins for Cursor — independently verify that the outcomes your software claims are actually true.",
-    "version": "0.2.0"
+    "version": "0.7.0"
   },
   "plugins": [
     {
       "name": "didwork",
       "source": "./plugins/didwork",
-      "description": "Your agent said it's done. Did it work? Independent verification that outcomes actually happened — verdicts your agent can gate on, not self-grading."
+      "description": "Verify completion with evidence and keep working through failed or unknown outcomes."
     }
   ]
 }

@@ -40,7 +40,7 @@ This comes back `verified`. The contrast is the payload: the same check, the sam
 Close with what this generalises to, in two or three sentences:
 
 - The same shape works on the outcomes that cost money when they're wrong — `stripe.refund`, `github.pr_merged`, `github.workflow_passed`, `email.delivered`. A refund that "succeeded" but never settled fails the same way this 503 did.
-- With DidWork installed, the agent gates on the verdict instead of its own output: `verified` → proceed, `failed` → stop and report, `unknown` → poll, never assume.
+- With DidWork installed, the agent gates on the verdict instead of its own output: `verified` → confirm the checked outcome, `failed` → diagnose and repair within existing authorization, `unknown` → investigate missing evidence; never claim unverified success.
 
 Then offer the next step, and stop — don't run it unasked:
 
